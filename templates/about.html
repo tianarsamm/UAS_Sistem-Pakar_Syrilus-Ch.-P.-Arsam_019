@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    <!-- ==========================
+         GLOBAL VARIABLES
+    =========================== -->
+    <style>
+        :root {
+            --primary: #2c5f4d;
+            --accent: #8b7355;
+            --cream: #f5f1e8;
+            --dark: #1a1a1a;
+            --border: #d4c5b0;
+            --text-primary: #2c2c2c;
+            --text-secondary: #5a5a5a;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--cream);
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* ==========================
+           LAYOUT
+        =========================== */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 30px;
+            padding: 30px 20px;
+            background: var(--white);
+            border: 3px double var(--border);
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .card {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 2px;
+            padding: 30px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .card-title {
+            border-bottom: 3px double var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* ==========================
+           RULE TABLE
+        =========================== */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+
+        .rule-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+        }
+
+        .rule-table th,
+        .rule-table td {
+            padding: 14px 12px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .rule-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .rule-table tbody tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        .rule-table tbody tr:hover {
+            background: #ede8dc;
+        }
+
+        /* ==========================
+           BUTTON
+        =========================== */
+        .btn-wrapper {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 400;
+            font-family: 'Georgia', serif;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        /* ==========================
+           FOOTER
+        =========================== */
+        .footer {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ==========================
+           MOBILE FIX
+        =========================== */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>Tentang Sistem Pakar</h1>
+        <p>Dokumentasi & Penjelasan Metode</p>
+    </header>
+
+    <!-- DESKRIPSI SISTEM -->
+    <div class="card">
+        <h2 class="card-title">Deskripsi Sistem</h2>
+        <p>
+            Sistem Pakar ini dirancang untuk membantu pengguna dalam melakukan
+            diagnosis awal kerusakan sepeda motor berdasarkan gejala yang dialami.
+            Sistem bekerja dengan meniru cara berpikir seorang pakar mekanik
+            menggunakan pendekatan berbasis aturan (rule-based).
+        </p>
+    </div>
+
+    <!-- METODE -->
+    <div class="card">
+        <h2 class="card-title">Metode Forward Chaining</h2>
+        <p>
+            Metode Forward Chaining merupakan teknik inferensi yang dimulai dari
+            fakta-fakta awal (gejala yang dipilih pengguna) kemudian dicocokkan
+            dengan aturan IF–THEN hingga diperoleh kesimpulan berupa diagnosis
+            kerusakan beserta solusi perbaikan.
+        </p>
+    </div>
+
+    <!-- CONTOH RULE -->
+    <div class="card">
+        <h2 class="card-title">Contoh Aturan (Rule)</h2>
+
+        <div class="table-wrapper">
+            <table class="rule-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Gejala</th>
+                        <th>Diagnosis</th>
+                        <th>Certainty Factor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Mesin mati + Bunyi ngik-ngik</td>
+                        <td>Busi Basah</td>
+                        <td>95%</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Lampu redup + Starter lambat</td>
+                        <td>Aki Rusak</td>
+                        <td>96%</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Boros bensin + Knalpot hitam</td>
+                        <td>Karburator Kotor</td>
+                        <td>89%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="btn-wrapper">
+        <a href="/" class="btn">⬅ Kembali ke Diagnosis</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2025 Sistem Pakar | UAS Informatika
+    </footer>
+
+</div>
+</body>
+</html>
